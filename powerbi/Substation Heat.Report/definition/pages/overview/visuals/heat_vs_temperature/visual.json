@@ -1,0 +1,243 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "heat_vs_temperature",
+  "position": {
+    "x": 24,
+    "y": 458,
+    "z": 1000,
+    "width": 610,
+    "height": 250,
+    "tabOrder": 4604
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily heat"
+                    }
+                  },
+                  "Property": "Date"
+                }
+              },
+              "queryRef": "Daily heat.Date",
+              "nativeQueryRef": "Date"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily heat"
+                    }
+                  },
+                  "Property": "Mean outdoor temperature"
+                }
+              },
+              "queryRef": "Daily heat.Mean outdoor temperature",
+              "nativeQueryRef": "Mean outdoor temperature",
+              "displayName": "Outdoor temperature (\u00b0C)"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily heat"
+                    }
+                  },
+                  "Property": "Heat per day kWh"
+                }
+              },
+              "queryRef": "Daily heat.Heat per day kWh",
+              "nativeQueryRef": "Heat per day kWh",
+              "displayName": "Heat per day (kWh)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Substation"
+                    }
+                  },
+                  "Property": "Substation"
+                }
+              },
+              "queryRef": "Substation.Substation",
+              "nativeQueryRef": "Substation"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#257de0'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Substation"
+                          }
+                        },
+                        "Property": "Substation"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Substation 1'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#f47230'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Substation"
+                          }
+                        },
+                        "Property": "Substation"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Substation 2'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00b894'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Substation"
+                          }
+                        },
+                        "Property": "Substation"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Substation 3'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Colder days need more heat'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

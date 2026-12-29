@@ -1,0 +1,56 @@
+table 'Model score'
+	lineageTag: fdbe6274-54e6-5c93-9faa-ce8117185ed2
+
+	measure 'Average error kW' = AVERAGE('Model score'[Error kW])
+		formatString: 0.00
+		lineageTag: 3965b4ba-a75e-59be-be95-2ffa2b428f03
+
+	column Model
+		dataType: string
+		lineageTag: d4956e14-dc43-57a0-b875-d036deaf7e83
+		summarizeBy: none
+		sourceColumn: Model
+
+		annotation SummarizationSetBy = User
+
+	column Horizon
+		dataType: string
+		lineageTag: 7d173d7d-775b-576c-ac91-15fa5c6e938f
+		summarizeBy: none
+		sourceColumn: Horizon
+
+		annotation SummarizationSetBy = User
+
+	column 'Error kW'
+		dataType: double
+		lineageTag: bea19bdc-6b8a-5333-a109-0e405c5df8e5
+		summarizeBy: none
+		sourceColumn: Error kW
+
+		annotation SummarizationSetBy = User
+
+	column 'Error percent'
+		dataType: double
+		lineageTag: 125cdd36-ac3d-5b47-9134-8041e1b05075
+		summarizeBy: none
+		sourceColumn: Error percent
+
+		annotation SummarizationSetBy = User
+
+	column R2
+		dataType: double
+		lineageTag: aa667726-87b1-51ad-9691-9620e9a80e37
+		summarizeBy: none
+		sourceColumn: R2
+
+		annotation SummarizationSetBy = User
+
+	partition 'Model score' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model_score.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Model", type text}, {"Horizon", type text}, {"Error kW", type number}, {"Error percent", type number}, {"R2", type number}}, "en-US")
+				in
+				    Typed

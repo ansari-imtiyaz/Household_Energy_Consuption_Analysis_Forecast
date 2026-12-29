@@ -1,0 +1,15 @@
+relationship 4445b304-c256-500d-889c-14035197acc9
+	fromColumn: 'Hourly heat'.substation_id
+	toColumn: Substation.substation_id
+
+relationship 02dbb471-301d-5caf-8f89-1b5f701ff86a
+	fromColumn: 'Daily heat'.substation_id
+	toColumn: Substation.substation_id
+
+relationship 109cced8-a418-5444-94b7-a7d8d5151d2f
+	fromColumn: Forecast.substation_id
+	toColumn: Substation.substation_id
+
+relationship 375299e3-267d-5829-bb61-69997ef79001
+	fromColumn: Backtest.substation_id
+	toColumn: Substation.substation_id

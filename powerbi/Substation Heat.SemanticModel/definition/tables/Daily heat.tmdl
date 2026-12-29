@@ -1,0 +1,62 @@
+table 'Daily heat'
+	lineageTag: 0d91b555-3964-5288-ac79-c1b0788e57de
+
+	measure 'Heat per day kWh' = SUM('Daily heat'[Daily heat kWh])
+		formatString: #,0
+		lineageTag: a406ab99-e8dd-543d-90b3-7edc467def4a
+
+	measure 'Mean outdoor temperature' = AVERAGE('Daily heat'[Daily outdoor temperature])
+		formatString: 0.0
+		lineageTag: 13e55aa5-52fb-5759-bc71-13a28bf56b62
+
+	column substation_id
+		dataType: int64
+		isHidden
+		lineageTag: 2f813c48-0a61-5b9c-b501-6aa2d9cf88e0
+		summarizeBy: none
+		sourceColumn: substation_id
+
+		annotation SummarizationSetBy = User
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f39bfd68-bcfa-53ef-ac89-48dbc8c7a2a4
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	column 'Daily heat kWh'
+		dataType: double
+		lineageTag: e277b14f-239f-56f7-bf33-7b97c9781ccc
+		summarizeBy: none
+		sourceColumn: Daily heat kWh
+
+		annotation SummarizationSetBy = User
+
+	column 'Daily outdoor temperature'
+		dataType: double
+		lineageTag: 5522b1ec-63ca-53ce-9cb7-cba79cd6bf73
+		summarizeBy: none
+		sourceColumn: Daily outdoor temperature
+
+		annotation SummarizationSetBy = User
+
+	column 'Measured hours'
+		dataType: int64
+		lineageTag: a67ae1ff-fa5e-5fc0-8d59-90285090b473
+		summarizeBy: none
+		sourceColumn: Measured hours
+
+		annotation SummarizationSetBy = User
+
+	partition 'Daily heat' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\daily_heat.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"substation_id", Int64.Type}, {"Date", type date}, {"Daily heat kWh", type number}, {"Daily outdoor temperature", type number}, {"Measured hours", Int64.Type}}, "en-US")
+				in
+				    Typed

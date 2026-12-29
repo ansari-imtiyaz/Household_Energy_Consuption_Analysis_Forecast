@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Substation Heat"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5cd34264-6b82-5227-ac2b-87cbaf467083"
+  }
+}

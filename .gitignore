@@ -1,0 +1,35 @@
+# Meter data (do not publish without permission)
+/data/
+/sql/*.sql
+/powerbi/data/
+*.csv
+*.pkl
+*.parquet
+*.numbers
+*.xlsx
+*.db
+*.sqlite
+*.zip
+
+# Power BI files that can hold a copy of the data
+*.pbix
+**/.pbi/
+
+# Passwords and keys
+.env
+.env.*
+**/.streamlit/secrets.toml
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Mac and editors
+.DS_Store
+.vscode/
+.idea/

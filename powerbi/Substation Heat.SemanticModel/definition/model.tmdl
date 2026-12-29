@@ -1,0 +1,13 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Substation
+ref table 'Hourly heat'
+ref table 'Daily heat'
+ref table Forecast
+ref table Backtest
+ref table 'Model score'

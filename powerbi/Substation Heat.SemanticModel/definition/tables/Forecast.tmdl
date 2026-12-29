@@ -1,0 +1,82 @@
+table Forecast
+	lineageTag: 00c5f3c3-6279-53fe-9b47-9bf10f50ceec
+
+	measure 'Measured kW' = SUM(Forecast[Measured])
+		formatString: 0.0
+		lineageTag: 7cdb0498-1843-5daa-a2a0-2045e5401bd8
+
+	measure 'Forecast kW' = SUM(Forecast[Forecast])
+		formatString: 0.0
+		lineageTag: 23f195db-bf74-5a52-92aa-fa7ae1ed8cce
+
+	measure 'Low estimate kW' = SUM(Forecast[Low])
+		formatString: 0.0
+		lineageTag: 6c413193-a776-5cd4-ba51-7267e954da94
+
+	measure 'High estimate kW' = SUM(Forecast[High])
+		formatString: 0.0
+		lineageTag: 0fe2f592-8d0f-5670-b8d6-6acbe952e510
+
+	measure 'Forecast total kWh' = SUM(Forecast[Forecast])
+		formatString: #,0
+		lineageTag: c6c8b87d-4da9-5dd3-a941-b8c3824e4718
+
+	column substation_id
+		dataType: int64
+		isHidden
+		lineageTag: b9118630-099c-5d11-8da0-1c269c837361
+		summarizeBy: none
+		sourceColumn: substation_id
+
+		annotation SummarizationSetBy = User
+
+	column Timestamp
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: e6ccb357-f19b-5d8e-842b-2c54b8960dfe
+		summarizeBy: none
+		sourceColumn: Timestamp
+
+		annotation SummarizationSetBy = User
+
+	column Measured
+		dataType: double
+		lineageTag: 59a9dc9a-6288-5ead-9bf3-2d8d3d42b682
+		summarizeBy: none
+		sourceColumn: Measured
+
+		annotation SummarizationSetBy = User
+
+	column Forecast
+		dataType: double
+		lineageTag: dac5068d-e867-5082-8f4c-c61e2f5632ba
+		summarizeBy: none
+		sourceColumn: Forecast
+
+		annotation SummarizationSetBy = User
+
+	column Low
+		dataType: double
+		lineageTag: e82bd37d-48c7-5e0b-9e15-6352707bc42d
+		summarizeBy: none
+		sourceColumn: Low
+
+		annotation SummarizationSetBy = User
+
+	column High
+		dataType: double
+		lineageTag: e4e24998-cd1c-5f73-8008-e529fa22928f
+		summarizeBy: none
+		sourceColumn: High
+
+		annotation SummarizationSetBy = User
+
+	partition Forecast = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\forecast.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"substation_id", Int64.Type}, {"Timestamp", type datetime}, {"Measured", type number}, {"Forecast", type number}, {"Low", type number}, {"High", type number}}, "en-US")
+				in
+				    Typed

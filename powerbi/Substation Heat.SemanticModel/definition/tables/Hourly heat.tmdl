@@ -1,0 +1,106 @@
+table 'Hourly heat'
+	lineageTag: 8b264b8c-891b-586a-a558-0dbadc9a594a
+
+	measure 'Heat MWh' = SUM('Hourly heat'[Heat kWh]) / 1000
+		formatString: #,0.0
+		lineageTag: bcc65837-7119-502e-ac1d-9410a5f83e62
+
+	measure 'Mean load kW' = CALCULATE(AVERAGE('Hourly heat'[Heat kWh]), 'Hourly heat'[Status] = "measured")
+		formatString: 0.0
+		lineageTag: adad0638-ebaa-5a7d-b5ad-683d820dbf2f
+
+	measure 'Peak hour kW' = CALCULATE(MAX('Hourly heat'[Heat kWh]), 'Hourly heat'[Status] = "measured")
+		formatString: 0.0
+		lineageTag: 763b7348-efc6-5a44-b6ee-a44a4a7c87aa
+
+	measure 'Measured share' = DIVIDE(CALCULATE(COUNTROWS('Hourly heat'), 'Hourly heat'[Status] = "measured"), COUNTROWS('Hourly heat'))
+		formatString: 0%
+		lineageTag: 432ff333-6679-579f-bbba-19336d98e456
+
+	measure 'Mean return temperature' = AVERAGE('Hourly heat'[Return temperature])
+		formatString: 0.0
+		lineageTag: 1ebf71c4-1166-5984-9713-da3fe7faae74
+
+	column substation_id
+		dataType: int64
+		isHidden
+		lineageTag: d638a942-4d27-59c7-aef1-70ad4ab0972e
+		summarizeBy: none
+		sourceColumn: substation_id
+
+		annotation SummarizationSetBy = User
+
+	column Timestamp
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 3745af28-18ee-51b6-bf7f-09abe9a713a6
+		summarizeBy: none
+		sourceColumn: Timestamp
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: string
+		lineageTag: fbb180f7-8238-55d5-8b3b-c18064d9b30c
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = User
+
+	column Hour
+		dataType: int64
+		lineageTag: 9572ee77-97f7-5410-b5ad-ea0b6118ca4c
+		summarizeBy: none
+		sourceColumn: Hour
+
+		annotation SummarizationSetBy = User
+
+	column 'Heat kWh'
+		dataType: double
+		lineageTag: 246299c6-8bc5-5c23-9d63-e1837d54f489
+		summarizeBy: none
+		sourceColumn: Heat kWh
+
+		annotation SummarizationSetBy = User
+
+	column 'Outdoor temperature'
+		dataType: double
+		lineageTag: 279b00e4-bd09-544c-a3c3-48000cb11719
+		summarizeBy: none
+		sourceColumn: Outdoor temperature
+
+		annotation SummarizationSetBy = User
+
+	column 'Supply temperature'
+		dataType: double
+		lineageTag: 82e564c7-fdbe-5785-8ec7-651848d24a09
+		summarizeBy: none
+		sourceColumn: Supply temperature
+
+		annotation SummarizationSetBy = User
+
+	column 'Return temperature'
+		dataType: double
+		lineageTag: 335f2169-5455-5a03-9844-5b6cf1b3e66b
+		summarizeBy: none
+		sourceColumn: Return temperature
+
+		annotation SummarizationSetBy = User
+
+	column Status
+		dataType: string
+		lineageTag: 7d8b4c6b-ea39-5314-aac2-cb66efdf8201
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = User
+
+	partition 'Hourly heat' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\hourly_heat.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"substation_id", Int64.Type}, {"Timestamp", type datetime}, {"Month", type text}, {"Hour", Int64.Type}, {"Heat kWh", type number}, {"Outdoor temperature", type number}, {"Supply temperature", type number}, {"Return temperature", type number}, {"Status", type text}}, "en-US")
+				in
+				    Typed

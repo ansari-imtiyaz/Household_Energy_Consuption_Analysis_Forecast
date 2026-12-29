@@ -1,0 +1,4 @@
+expression DataFolder = "C:\substation_energy_forecast\powerbi\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 20fefc20-2d26-58e0-b169-a96381a4e1a9
+
+	annotation PBI_ResultType = Text

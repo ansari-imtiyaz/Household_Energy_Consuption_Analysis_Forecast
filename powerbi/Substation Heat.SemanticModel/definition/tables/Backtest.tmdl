@@ -1,0 +1,78 @@
+table Backtest
+	lineageTag: 1420378b-5f6c-5551-ac64-98df93ef15b2
+
+	measure 'Actual kW' = AVERAGE(Backtest[Actual])
+		formatString: 0.0
+		lineageTag: f57bb8e8-d5a3-5f8e-bafc-078c7db5ac92
+
+	measure 'Predicted kW' = AVERAGE(Backtest[Predicted])
+		formatString: 0.0
+		lineageTag: 9e9aacc4-3f11-54ec-bcff-83d7273a5f35
+
+	measure 'Forecast error kW' = AVERAGEX(Backtest, ABS(Backtest[Actual] - Backtest[Predicted]))
+		formatString: 0.00
+		lineageTag: 11c03e0c-3800-5163-a42a-44377b57554e
+
+	measure 'Error if repeating yesterday kW' = AVERAGEX(Backtest, ABS(Backtest[Actual] - Backtest[Yesterday]))
+		formatString: 0.00
+		lineageTag: 515cef6f-1101-5719-8c2d-35bf7b6493a4
+
+	column substation_id
+		dataType: int64
+		isHidden
+		lineageTag: 72648a3a-8757-5db1-9363-11c60b63a695
+		summarizeBy: none
+		sourceColumn: substation_id
+
+		annotation SummarizationSetBy = User
+
+	column Timestamp
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: deac62f0-c301-59cb-801e-3bf6e6873aed
+		summarizeBy: none
+		sourceColumn: Timestamp
+
+		annotation SummarizationSetBy = User
+
+	column 'Test month'
+		dataType: string
+		lineageTag: 7170e46a-9ec6-5da2-b176-2d1139f58ca3
+		summarizeBy: none
+		sourceColumn: Test month
+
+		annotation SummarizationSetBy = User
+
+	column Actual
+		dataType: double
+		lineageTag: 9f32fd37-619f-5bf8-947e-92c6c7b72be9
+		summarizeBy: none
+		sourceColumn: Actual
+
+		annotation SummarizationSetBy = User
+
+	column Predicted
+		dataType: double
+		lineageTag: 68cf2369-b1c4-56ad-9ac3-5a111c6bed0d
+		summarizeBy: none
+		sourceColumn: Predicted
+
+		annotation SummarizationSetBy = User
+
+	column Yesterday
+		dataType: double
+		lineageTag: b0bd7fba-a35d-5252-aebf-6c51afa11548
+		summarizeBy: none
+		sourceColumn: Yesterday
+
+		annotation SummarizationSetBy = User
+
+	partition Backtest = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\backtest.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"substation_id", Int64.Type}, {"Timestamp", type datetime}, {"Test month", type text}, {"Actual", type number}, {"Predicted", type number}, {"Yesterday", type number}}, "en-US")
+				in
+				    Typed
